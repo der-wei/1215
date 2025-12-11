@@ -1,0 +1,72 @@
+﻿@using WorkExchange.ViewModels
+@model IEnumerable<WorkerProfileViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Country)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SelfIntro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UpdatedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WorkerLanguages)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WorkerSkills)
+            </th>
+            <th>編輯</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.Country)
+            </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.SelfIntro)
+            </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.UpdatedAt)
+            </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.WorkerLanguages)
+            </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.WorkerSkills)
+                </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.WorkerId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.WorkerId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.WorkerId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
